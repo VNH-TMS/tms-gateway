@@ -1,0 +1,69 @@
+_format_version: "3.0"
+_transform: true
+
+services:
+  - name: user-service
+    url: http://tms-user:3001
+    routes:
+      - name: user-routes
+        paths:
+          - /api/users
+          - /api/auth
+        strip_path: false
+
+  - name: group-service
+    url: http://tms-group:3002
+    routes:
+      - name: group-routes
+        paths:
+          - /api/groups
+        strip_path: false
+
+  - name: task-service
+    url: http://tms-task:3003
+    routes:
+      - name: task-routes
+        paths:
+          - /api/tasks
+        strip_path: false
+
+  - name: notification-service
+    url: http://tms-notification:3004
+    routes:
+      - name: notification-routes
+        paths:
+          - /api/notifications
+        strip_path: false
+
+  - name: chat-service
+    url: http://tms-chat:3005
+    routes:
+      - name: chat-routes
+        paths:
+          - /api/chat
+        strip_path: false
+
+plugins:
+  - name: cors
+    config:
+      origins:
+        - "*"
+      methods:
+        - GET
+        - POST
+        - PUT
+        - PATCH
+        - DELETE
+        - OPTIONS
+      headers:
+        - Accept
+        - Accept-Version
+        - Content-Length
+        - Content-MD5
+        - Content-Type
+        - Date
+        - Authorization
+      exposed_headers:
+        - Authorization
+      credentials: true
+      max_age: 3600
