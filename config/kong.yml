@@ -1,46 +1,108 @@
-_format_version: "3.0"
+_format_version: "2.1"
 _transform: true
 
 services:
-  - name: user-service
-    url: http://tms-user:3001
+  # User Service (Authentication)
+  - name: tms-user-service
+    url: http://tms-user:3030
     routes:
-      - name: user-routes
+      - name: tms-user-auth-route
+        paths:
+          - /api/auth
+        methods:
+          - GET
+          - POST
+          - PUT
+          - PATCH
+          - DELETE
+          - OPTIONS
+        strip_path: false
+      - name: tms-user-route
         paths:
           - /api/users
-          - /api/auth
+        methods:
+          - GET
+          - POST
+          - PUT
+          - PATCH
+          - DELETE
+          - OPTIONS
         strip_path: false
 
-  - name: group-service
-    url: http://tms-group:3002
+  # Group Service
+  - name: tms-group-service
+    url: http://tms-group:3020
     routes:
-      - name: group-routes
+      - name: tms-group-route
         paths:
           - /api/groups
+        methods:
+          - GET
+          - POST
+          - PUT
+          - PATCH
+          - DELETE
+          - OPTIONS
         strip_path: false
 
-  - name: task-service
-    url: http://tms-task:3003
+  # Task Service
+  - name: tms-task-service
+    url: http://tms-task:3010
     routes:
-      - name: task-routes
+      - name: tms-task-route
         paths:
           - /api/tasks
+        methods:
+          - GET
+          - POST
+          - PUT
+          - PATCH
+          - DELETE
+          - OPTIONS
+        strip_path: false
+      - name: tms-hierarchy-route
+        paths:
+          - /api/hierarchy
+        methods:
+          - GET
+          - POST
+          - PUT
+          - PATCH
+          - DELETE
+          - OPTIONS
         strip_path: false
 
-  - name: notification-service
-    url: http://tms-notification:3004
+  # Notification Service
+  - name: tms-notification-service
+    url: http://tms-notification:3040
     routes:
-      - name: notification-routes
+      - name: tms-notification-route
         paths:
           - /api/notifications
+        methods:
+          - GET
+          - POST
+          - PUT
+          - PATCH
+          - DELETE
+          - OPTIONS
         strip_path: false
 
-  - name: chat-service
-    url: http://tms-chat:3005
+  # Chat Service
+  - name: tms-chat-service
+    url: http://tms-chat:3050
     routes:
-      - name: chat-routes
+      - name: tms-chat-route
         paths:
           - /api/chat
+          - /api/messages
+        methods:
+          - GET
+          - POST
+          - PUT
+          - PATCH
+          - DELETE
+          - OPTIONS
         strip_path: false
 
 plugins:
@@ -62,8 +124,10 @@ plugins:
         - Content-MD5
         - Content-Type
         - Date
+        - X-Auth-Token
+        - X-User-Id
         - Authorization
       exposed_headers:
-        - Authorization
+        - X-Auth-Token
       credentials: true
       max_age: 3600
