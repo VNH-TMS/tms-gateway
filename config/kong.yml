@@ -104,6 +104,14 @@ services:
           - DELETE
           - OPTIONS
         strip_path: false
+      # Socket.IO uses this HTTP transport path; `/chat` is only its namespace.
+      - name: tms-chat-socketio-route
+        paths:
+          - /socket.io
+        protocols:
+          - http
+          - https
+        strip_path: false
 
 plugins:
   - name: cors
