@@ -10,13 +10,7 @@ Reverse proxy and unified API/WebSocket gateway for **VNH-TMS**, built on **`ngi
 
 ## Architecture
 
-```mermaid
-flowchart LR
-    CF["Cloudflare Tunnel (HTTPS)"] --> GW["tms-gateway (:3001)\nNginx 1.27-alpine"]
-    GW -->|"/"| CL["tms-client:3000"]
-    GW -->|"/socket.io"| CH["tms-chat:3050"]
-    GW -->|"/notification-ws/..."| NO["tms-notification:3040"]
-```
+![tms-gateway Animated Architecture Flow](./docs/architecture-flow.svg)
 
 ## Routing Table
 
