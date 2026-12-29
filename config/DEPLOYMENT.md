@@ -8,10 +8,10 @@ File `config/default.conf` trong repo này là nginx config **đã được git-
 
 ```bash
 # Từ máy local:
-scp config/default.conf vinh@192.168.150.130:~/tms-server/gateway/default.conf
+scp config/default.conf <SSH_USER>@<VM_HOST>:~/tms-server/gateway/default.conf
 
 # Sau đó reload nginx:
-ssh vinh@192.168.150.130 'docker exec tms-server-gateway-1 nginx -s reload'
+ssh <SSH_USER>@<VM_HOST> 'docker exec tms-server-gateway-1 nginx -s reload'
 ```
 
 ### Khi update config
@@ -20,8 +20,8 @@ ssh vinh@192.168.150.130 'docker exec tms-server-gateway-1 nginx -s reload'
 2. Commit và push
 3. Deploy lên server:
 ```bash
-scp config/default.conf vinh@192.168.150.130:~/tms-server/gateway/default.conf
-ssh vinh@192.168.150.130 'docker exec tms-server-gateway-1 nginx -t && docker exec tms-server-gateway-1 nginx -s reload'
+scp config/default.conf <SSH_USER>@<VM_HOST>:~/tms-server/gateway/default.conf
+ssh <SSH_USER>@<VM_HOST> 'docker exec tms-server-gateway-1 nginx -t && docker exec tms-server-gateway-1 nginx -s reload'
 ```
 
 ### Kiểm tra syntax trước khi deploy
